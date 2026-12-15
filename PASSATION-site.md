@@ -618,6 +618,20 @@
   passé de 8847e48 à 52e1862 (#157 : runner ubuntu-24.04) ; les seuls changements pour nos workflows portent sur le runner.
 - Suite : CI verte → fusion de la PR 20 → PR main → production → vérification en ligne (accord donné par l'utilisateur).
 
+## 2026-12-15 18:10 — Ingénierie : les étapes 01 à 04 deviennent une feuille de route
+- Branche `feat/ingenierie-feuille-de-route` : `.steps` passe en `<ol>` avec une piste, des jalons ronds, une branche « intégrations » (Orange Money, MTN MoMo, WhatsApp, Telegram, vos API), un livrable par étape et une boucle « Puis la version suivante ».
+- Mobile (≤ 900px) : piste verticale à gauche ; `fx.js` remplit le trait en `scaleY` sur mobile.
+- Textes : seule la phrase de l'étape 03 change (les noms passent dans la branche) ; clés i18n mises à jour et ajoutées.
+- Vérifié : build + check OK, rendu desktop et 375px dans l'aperçu, pas de débordement horizontal.
+- Suite : PR vers main, puis fusion et mise en ligne sur accord.
+
+## 2026-12-15 18:16 — Ingénierie : la feuille de route devient un chemin animé au défilement
+- Retour utilisateur : la version 1 (piste droite) était trop plate. Refonte dans `site/src/index.tpl.html` (section `.steps`) et `site/src/fx.js`.
+- Desktop : route SVG en serpentin. Le tracé se dessine au défilement, un point lumineux le parcourt, chaque jalon (01-04) « pulse » en s'allumant et sa carte monte. Les intégrations sortent en éventail du jalon 03 ; une boucle part de 04.
+- Mobile (≤ 900 px) : la piste verticale de la version 1 est conservée. Avec prefers-reduced-motion, tout s'affiche sans animation (fx.js s'arrête).
+- Piège : `.s1`-`.s3` et `.tl` existaient déjà dans le haut de page ; les classes de la route sont `.rm1`-`.rm4` et `.rb`.
+- Poussé sur `feat/ingenierie-feuille-de-route` (PR 22). Fusion et mise en ligne : en attente de l'accord de l'utilisateur.
+
 ## 2026-12-15 18:22 — Accueil : section « Notre conviction » avec carte du Cameroun animée
 
 - Branche `feat/accueil-conviction-carte` (depuis main acc9303), PR ouverte vers main ; indépendante de la PR 22 (feuille de route), toujours en attente d'accord de fusion.
