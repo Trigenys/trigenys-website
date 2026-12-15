@@ -608,3 +608,12 @@
   attend l'accord de l'utilisateur.
 - Encore à traiter, avec les données de l'utilisateur : la carte « Témoignages » sans témoignage, le sous-titre du héros,
   un chiffre d'usage.
+
+## 2026-12-15 17:46 — Précis est en production (correction)
+- L'utilisateur confirme : **Précis Translator est en production**. La PR 20 l'avait passé en « bêta » à tort, en
+  se fiant aux autres mentions du site. Toutes les mentions bêta de Précis passent à « En production » : accueil,
+  page produit, site.json, i18n. La FAQ tarif ne parle plus de bêta.
+- Règle : un stade produit se confirme auprès de l'utilisateur, jamais par déduction depuis le site.
+- CI : visual-qa échouait (Playwright ne supporte pas le runner ubuntu 26.04). Épinglage de appfactory-project-automation
+  passé de 8847e48 à 52e1862 (#157 : runner ubuntu-24.04) ; les seuls changements pour nos workflows portent sur le runner.
+- Suite : CI verte → fusion de la PR 20 → PR main → production → vérification en ligne (accord donné par l'utilisateur).
