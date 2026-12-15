@@ -639,3 +639,8 @@
 - Visuel : SVG inline (contour réel simplifié depuis georgique/world-geojson, 187 points, ~4,5 Ko), relief en copies réduites du contour découpées, Douala et Yaoundé, traits vers 3 blocs logiciels abstraits. Séquence CSS lente déclenchée par `.in` (IntersectionObserver existant de fx.js) ; sans JS ou en mouvement réduit : image fixe complète.
 - Vérifié : build + check OK, aperçu desktop et mobile 375 sans débordement, état sans animation complet.
 - Prochaine étape : accord de l'utilisateur pour fusionner puis publier (PR main → production).
+
+## 2026-12-15 18:41 — Accueil : film de marque à la place de la carte SVG (« Notre conviction »)
+- Branche `feat/conviction-video` (depuis main). Source : film de 15 s fourni par l'utilisateur (Téléchargements), réencodé en H.264 1280 px sans son (1,7 Mo) avec une image d'attente WebP (31 Ko) dans `site/src/assets/video/`.
+- Le cadre `.who .pic` passe au format 16:9. La vidéo est en `preload="none"` et se lance via l'IntersectionObserver de fx.js ; sans JS ou en mouvement réduit, seule l'image fixe s'affiche. Le SVG de la carte et son CSS sont supprimés.
+- PR 25 (correctif contraste et TBT) en attente de visual-qa ; la PR 24 de mise en ligne attend ce correctif.
