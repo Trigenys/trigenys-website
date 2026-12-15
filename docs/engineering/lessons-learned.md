@@ -243,3 +243,12 @@ Mémoire des erreurs et quasi-incidents (standard RAIDER, « failure memory »).
 - **Résolution** : `.js` et `.m` sont posés par un script inline juste après l'ouverture de `.t`, donc avant la première mise en page. `.m` est choisi via `matchMedia`, sans lecture de layout. La première mesure passe par `requestAnimationFrame`. `v` s'initialise sans lecture de layout. `content-visibility:auto` est appliqué à `#confiance`, `#insights`, `#contact` et `footer` (première mise en page de 1 728 à 1 182 objets).
 - **Prévention vérifiable** : visual-qa vert sur la PR de correctif et sur la PR de mise en ligne. En local, Lighthouse mobile sur 5 passes donne un TBT de 3 à 171 ms (médiane 69), contre 19 à 367 ms avant.
 - **Leçon** : pas de bascule de classe globale ni de lecture de géométrie synchrone au démarrage. L'état initial se pose avant le premier rendu, et les mesures vont dans `requestAnimationFrame`. Un gate de performance à une seule passe exige de la marge, pas un passage au ras du seuil.
+
+## 2026-12-15 21:35 — Contraste axe sur le CTA de l'accueil pendant son animation d'entrée (récidive)
+
+- **Contexte** : PR de mise en ligne, visual-qa `/en/` desktop rouge. `.u3 > small` mesuré à 1,05:1, donc pris au tout début de son fondu d'entrée.
+- **Cause racine** : l'animation `up` des éléments du hero partait d'`opacity:0`. axe s'exécute au chargement et mesure le texte encore transparent. `.scr` et `h1` avaient été corrigés au cas par cas (`upx`), mais pas `.cta`.
+- **Classification** : erreur répétée (troisième occurrence du même schéma), donc un contrôle plus fort est exigé.
+- **Résolution** : `@keyframes up` n'anime plus que la translation, et `upx` est supprimé. Aucun élément `.up` ne passe plus par une opacité nulle.
+- **Prévention vérifiable** : `grep -c 'opacity:0;transform:translateY(28px)' dist/index.html` doit donner 0. visual-qa doit être vert sur la PR de mise en ligne.
+- **Leçon** : un correctif d'accessibilité lié à une animation se fait sur l'animation partagée, pas élément par élément.
