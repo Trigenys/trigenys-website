@@ -226,3 +226,11 @@ Mémoire des erreurs et quasi-incidents (standard RAIDER, « failure memory »).
   parallaxe mobile de `fx.js` faisait chevaucher le numéro du panneau Yaro (correctif `71afe2b`).
 - **Leçon** : un échec intermittent qui cite toujours le même élément est un défaut à reproduire, pas un flake à
   relancer. Avant de relancer, chercher ce qui fait varier la mesure (animation, défilement, minuterie).
+
+## 2026-12-15 18:36 — Feuille de route Ingénierie : contraste axe et TBT mobile en échec sur la PR de mise en ligne
+- **Contexte** : la PR 24 (main → production) bloquée par visual-qa. axe signale un contraste de 1,27 à 1,44 sur `.rm1 > h4` et les autres étapes de la PR 22. Le TBT mobile est de 275 à 290 ms pour une limite de 200 ms. Les PR 22 et 23 avaient déjà échoué sur ce gate avant leur fusion.
+- **Cause racine** : les étapes non atteintes restent dans l'arbre d'accessibilité avec une opacité de 0,12, et axe les mesure. C'est le même schéma que `.scr`. De plus, `fx.js` mesurait le tracé SVG au chargement (getTotalLength et 120 appels à getPointAtLength), même sur mobile, où la feuille de route est statique.
+- **Classification** : erreur répétée (contraste d'un élément estompé par animation) ; fusion faite malgré un gate rouge sur la PR.
+- **Résolution** : `visibility:hidden` sur les étapes non atteintes, avec une transition de visibilité retardée. La mesure est désormais paresseuse (`rmInit`, desktop uniquement).
+- **Prévention vérifiable** : visual-qa vert sur la PR de correctif et sur la PR de mise en ligne. Avant de proposer une fusion, lire l'état de visual-qa de la PR et ne pas considérer un gate rouge comme un flake.
+- **Leçon** : tout texte estompé par une animation doit sortir de l'arbre d'accessibilité (`visibility:hidden`), pas seulement baisser son opacité.

@@ -639,3 +639,8 @@
 - Visuel : SVG inline (contour réel simplifié depuis georgique/world-geojson, 187 points, ~4,5 Ko), relief en copies réduites du contour découpées, Douala et Yaoundé, traits vers 3 blocs logiciels abstraits. Séquence CSS lente déclenchée par `.in` (IntersectionObserver existant de fx.js) ; sans JS ou en mouvement réduit : image fixe complète.
 - Vérifié : build + check OK, aperçu desktop et mobile 375 sans débordement, état sans animation complet.
 - Prochaine étape : accord de l'utilisateur pour fusionner puis publier (PR main → production).
+
+## 2026-12-15 18:36 — Fusion des PR 22 et 23, correctif visual-qa avant la mise en ligne
+- Les PR 22 et 23 sont fusionnées dans main. La PR 24 (main → production) est bloquée par visual-qa : contraste des étapes de la feuille de route et TBT mobile.
+- Correctif sur la branche `fix/feuille-de-route-a11y-tbt` : les étapes non atteintes passent en `visibility:hidden`, et la mesure du tracé est paresseuse (desktop uniquement). Leçon ajoutée dans `docs/engineering/lessons-learned.md`.
+- Suite : visual-qa vert, puis fusion du correctif et de la PR 24, puis vérification de www.trigenys.com.
