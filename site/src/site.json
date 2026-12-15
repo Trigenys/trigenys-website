@@ -207,7 +207,7 @@
       "llms": "Produits",
       "title": "Précis Translator by Trigenys Group — traduction de documents",
       "h": "Précis Translator",
-      "description": "Précis Translator traduit vos PDF, Word, PowerPoint et Excel du français vers l'anglais et inversement, en conservant la mise en page d'origine. Bêta, pilotes en cours.",
+      "description": "Précis Translator traduit vos PDF, Word, PowerPoint et Excel du français vers l'anglais et inversement, en conservant la mise en page d'origine. En production.",
       "image": "/assets/pt-share.webp",
       "jsonld": [
         {
