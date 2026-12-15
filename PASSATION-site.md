@@ -631,3 +631,11 @@
 - Mobile (≤ 900 px) : la piste verticale de la version 1 est conservée. Avec prefers-reduced-motion, tout s'affiche sans animation (fx.js s'arrête).
 - Piège : `.s1`-`.s3` et `.tl` existaient déjà dans le haut de page ; les classes de la route sont `.rm1`-`.rm4` et `.rb`.
 - Poussé sur `feat/ingenierie-feuille-de-route` (PR 22). Fusion et mise en ligne : en attente de l'accord de l'utilisateur.
+
+## 2026-12-15 18:22 — Accueil : section « Notre conviction » avec carte du Cameroun animée
+
+- Branche `feat/accueil-conviction-carte` (depuis main acc9303), PR ouverte vers main ; indépendante de la PR 22 (feuille de route), toujours en attente d'accord de fusion.
+- `.who` : surtitre « Notre conviction », titre et deux paragraphes fournis par l'utilisateur (FR + EN dans `i18n.json`). Grille 55 % visuel / 45 % texte ; mobile : texte puis visuel (max 440 px).
+- Visuel : SVG inline (contour réel simplifié depuis georgique/world-geojson, 187 points, ~4,5 Ko), relief en copies réduites du contour découpées, Douala et Yaoundé, traits vers 3 blocs logiciels abstraits. Séquence CSS lente déclenchée par `.in` (IntersectionObserver existant de fx.js) ; sans JS ou en mouvement réduit : image fixe complète.
+- Vérifié : build + check OK, aperçu desktop et mobile 375 sans débordement, état sans animation complet.
+- Prochaine étape : accord de l'utilisateur pour fusionner puis publier (PR main → production).
