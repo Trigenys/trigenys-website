@@ -4,7 +4,7 @@ function v7fx(root){
   if(!root||root.dataset.fx) return; root.dataset.fx='1';
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   /* .m posé avec .js : sinon le premier calcul de style (forcé plus bas) applique l'état desktop puis lance ses transitions sur mobile. */
-  root.classList.toggle('m',root.clientWidth<=900);root.classList.add('js');
+  root.classList.toggle('m',matchMedia('(max-width:900px)').matches);root.classList.add('js');
   var clamp=function(x){return x<0?0:x>1?1:x};
   var sc=null,e=root.parentElement;
   while(e&&e!==document.body){var o=getComputedStyle(e).overflowY;if(/(auto|scroll)/.test(o)&&e.scrollHeight>e.clientHeight+1){sc=e;break}e=e.parentElement}
@@ -31,7 +31,7 @@ function v7fx(root){
   });
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);var vd=x.target.querySelector('video');if(vd)vd.play().catch(function(){})}})},{root:sc,threshold:.18,rootMargin:'0px 0px -6% 0px'});
   [].slice.call(root.querySelectorAll('.rv,.rvx,.tl:not(.ly)')).forEach(function(el){io.observe(el)});
-  var v=V(),mobile=false,maxX=0,ticking=false;
+  var v={top:0,left:0,w:0,h:0},mobile=false,maxX=0,ticking=false;
   function measure(){
     v=V(); root.style.setProperty('--vh',v.h+'px');
     mobile=root.clientWidth<=900; root.classList.toggle('m',mobile);
@@ -96,6 +96,6 @@ function v7fx(root){
   addEventListener('resize',function(){measure();onScroll()});
   if(window.ResizeObserver){new ResizeObserver(function(){measure();onScroll()}).observe(sc||document.documentElement)}
   [].slice.call(root.querySelectorAll('img')).forEach(function(im){if(!im.complete)im.addEventListener('load',function(){measure();onScroll()})});
-  measure();frame();setTimeout(function(){measure();frame()},300);
+  requestAnimationFrame(function(){measure();frame()});setTimeout(function(){measure();frame()},300);
 }
 function v7init(){[].slice.call(document.querySelectorAll('.t')).forEach(function(r){v7car(r);v7fx(r)})}

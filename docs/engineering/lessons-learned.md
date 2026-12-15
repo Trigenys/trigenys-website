@@ -234,3 +234,12 @@ Mémoire des erreurs et quasi-incidents (standard RAIDER, « failure memory »).
 - **Résolution** : `visibility:hidden` sur les étapes non atteintes, avec une transition de visibilité retardée. La mesure est désormais paresseuse (`rmInit`, desktop uniquement).
 - **Prévention vérifiable** : visual-qa vert sur la PR de correctif et sur la PR de mise en ligne. Avant de proposer une fusion, lire l'état de visual-qa de la PR et ne pas considérer un gate rouge comme un flake.
 - **Leçon** : tout texte estompé par une animation doit sortir de l'arbre d'accessibilité (`visibility:hidden`), pas seulement baisser son opacité.
+
+## 2026-12-15 20:01 — TBT mobile de l'accueil à la limite : relayout complet forcé au démarrage
+
+- **Contexte** : PR de mise en ligne (main → production) rouge sur visual-qa, mobile `/`. Le TBT était de 688 ms, puis de 263,8 ms après relance (budget 200). Le correctif précédent (classe `.m` posée avec `.js`) n'avait réglé que les transitions.
+- **Cause racine** : au `DOMContentLoaded`, `fx.js` ajoutait `.js` et `.m` à la racine, ce qui invalidait le style de toute la page, puis lisait `clientWidth`/`innerWidth` (`V()`), ce qui forçait aussitôt une mise en page complète d'environ 1 700 objets (60 à 125 ms sans bridage, environ ×4 en simulation Lighthouse).
+- **Classification** : performance, gate rouge par intermittence. Ce n'était pas qu'un flake : une seule passe Lighthouse par route, et la marge était trop faible.
+- **Résolution** : `.js` et `.m` sont posés par un script inline juste après l'ouverture de `.t`, donc avant la première mise en page. `.m` est choisi via `matchMedia`, sans lecture de layout. La première mesure passe par `requestAnimationFrame`. `v` s'initialise sans lecture de layout. `content-visibility:auto` est appliqué à `#confiance`, `#insights`, `#contact` et `footer` (première mise en page de 1 728 à 1 182 objets).
+- **Prévention vérifiable** : visual-qa vert sur la PR de correctif et sur la PR de mise en ligne. En local, Lighthouse mobile sur 5 passes donne un TBT de 3 à 171 ms (médiane 69), contre 19 à 367 ms avant.
+- **Leçon** : pas de bascule de classe globale ni de lecture de géométrie synchrone au démarrage. L'état initial se pose avant le premier rendu, et les mesures vont dans `requestAnimationFrame`. Un gate de performance à une seule passe exige de la marge, pas un passage au ras du seuil.

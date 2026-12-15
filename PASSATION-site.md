@@ -653,3 +653,10 @@
 - Les PR 22 et 23 sont fusionnées dans main. La PR 24 (main → production) est bloquée par visual-qa : contraste des étapes de la feuille de route et TBT mobile.
 - Correctif sur la branche `fix/feuille-de-route-a11y-tbt` : les étapes non atteintes passent en `visibility:hidden`, et la mesure du tracé est paresseuse (desktop uniquement). Leçon ajoutée dans `docs/engineering/lessons-learned.md`.
 - Suite : visual-qa vert, puis fusion du correctif et de la PR 24, puis vérification de www.trigenys.com.
+
+## 2026-12-15 20:01 — TBT mobile accueil : démarrage sans relayout forcé
+
+- Branche `fix/tbt-init-split` : script inline posant `.js` et `.m` avant le premier rendu (`index.tpl.html`, `page.tpl.html`), première mesure de `fx.js` dans `requestAnimationFrame`, `content-visibility:auto` sur les sections basses.
+- Vérifié en local : 5 passes Lighthouse mobile entre 3 et 171 ms de TBT, desktop 0 à 8 ms, CLS 0. Ancres internes (`#contact`, `#insights`, `#confiance`), apparitions au défilement et lecture de la vidéo OK.
+- Problème déjà présent, non corrigé : l'ouverture directe de `/#contact` au chargement reste en haut de la page (vu dans le panneau d'aperçu).
+- Ensuite : fusionner la PR, puis la PR 24 (main → production), et vérifier www.trigenys.com.
