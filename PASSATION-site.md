@@ -624,3 +624,10 @@
 - Textes : seule la phrase de l'étape 03 change (les noms passent dans la branche) ; clés i18n mises à jour et ajoutées.
 - Vérifié : build + check OK, rendu desktop et 375px dans l'aperçu, pas de débordement horizontal.
 - Suite : PR vers main, puis fusion et mise en ligne sur accord.
+
+## 2026-12-15 18:16 — Ingénierie : la feuille de route devient un chemin animé au défilement
+- Retour utilisateur : la version 1 (piste droite) était trop plate. Refonte dans `site/src/index.tpl.html` (section `.steps`) et `site/src/fx.js`.
+- Desktop : route SVG en serpentin. Le tracé se dessine au défilement, un point lumineux le parcourt, chaque jalon (01-04) « pulse » en s'allumant et sa carte monte. Les intégrations sortent en éventail du jalon 03 ; une boucle part de 04.
+- Mobile (≤ 900 px) : la piste verticale de la version 1 est conservée. Avec prefers-reduced-motion, tout s'affiche sans animation (fx.js s'arrête).
+- Piège : `.s1`-`.s3` et `.tl` existaient déjà dans le haut de page ; les classes de la route sont `.rm1`-`.rm4` et `.rb`.
+- Poussé sur `feat/ingenierie-feuille-de-route` (PR 22). Fusion et mise en ligne : en attente de l'accord de l'utilisateur.
