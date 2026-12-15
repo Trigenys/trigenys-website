@@ -649,3 +649,7 @@
 - PR 26 (feat/conviction-video) : vidéo de la conviction en pleine largeur sous le texte ; section « Vérifiez-nous » (3 cartes) retirée à la demande (valeur jugée nulle), 11 chaînes i18n orphelines retirées. Non fusionnée : attend l'accord explicite.
 - PR 25 : visual-qa échouait encore sur TBT mobile (~305 ms > 200). Cause : `.js` posée avant `.m` dans fx.js, des getComputedStyle forçaient un calcul de style desktop puis des transitions (flous) sur mobile. Correctif 5c193d6 : `.m` posée avec `.js`. Local : TBT 34–146 ms (avant 53–451). CI à confirmer.
 - Prochaine étape : PR 25 verte → fusion (accord « fusionne et publie »), PR 24 verte → fusion → vérifier www.trigenys.com.
+## 2026-12-15 18:36 — Fusion des PR 22 et 23, correctif visual-qa avant la mise en ligne
+- Les PR 22 et 23 sont fusionnées dans main. La PR 24 (main → production) est bloquée par visual-qa : contraste des étapes de la feuille de route et TBT mobile.
+- Correctif sur la branche `fix/feuille-de-route-a11y-tbt` : les étapes non atteintes passent en `visibility:hidden`, et la mesure du tracé est paresseuse (desktop uniquement). Leçon ajoutée dans `docs/engineering/lessons-learned.md`.
+- Suite : visual-qa vert, puis fusion du correctif et de la PR 24, puis vérification de www.trigenys.com.
