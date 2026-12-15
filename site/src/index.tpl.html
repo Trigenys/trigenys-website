@@ -360,10 +360,12 @@ h2.sec{margin:0;font-size:60px;line-height:1.02;font-weight:500;max-width:820px}
   .fin{margin-top:72px;padding:64px 0}.fin h2{font-size:42px}.fin p{font-size:17px}.fin .hxc{width:700px;right:-200px;top:-20px;opacity:.35}
   .ft{grid-template-columns:1fr 1fr;gap:28px;padding-top:48px}.ft>div:first-child{grid-column:1/-1}.ftb .hxf{width:1000px}
 }
+/* Sections sous la ligne de flottaison : rendu différé, la première mise en page reste légère (TBT mobile). */
+#confiance,#insights,#contact,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
 </style>
 </head>
 <body>
-<div class="t">
+<div class="t"><script>(function(r){r.classList.add("js");r.classList.toggle("m",matchMedia("(max-width:900px)").matches)})(document.currentScript.parentNode)</script>
 
 <header class="nav">
   <div class="w">
