@@ -69,7 +69,7 @@ function v7fx(root){
     }
     for(var j=0;j<lns.length;j++){
       var b=lns[j].parentElement.getBoundingClientRect();
-      lns[j].style.transform='scaleX('+clamp((v.top+vh-b.top)/(vh*.6)).toFixed(4)+')';
+      lns[j].style.transform=(mobile?'scaleY(':'scaleX(')+clamp((v.top+vh-b.top)/(vh*.6)).toFixed(4)+')';
     }
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}

@@ -617,3 +617,10 @@
 - CI : visual-qa échouait (Playwright ne supporte pas le runner ubuntu 26.04). Épinglage de appfactory-project-automation
   passé de 8847e48 à 52e1862 (#157 : runner ubuntu-24.04) ; les seuls changements pour nos workflows portent sur le runner.
 - Suite : CI verte → fusion de la PR 20 → PR main → production → vérification en ligne (accord donné par l'utilisateur).
+
+## 2026-12-15 18:10 — Ingénierie : les étapes 01 à 04 deviennent une feuille de route
+- Branche `feat/ingenierie-feuille-de-route` : `.steps` passe en `<ol>` avec une piste, des jalons ronds, une branche « intégrations » (Orange Money, MTN MoMo, WhatsApp, Telegram, vos API), un livrable par étape et une boucle « Puis la version suivante ».
+- Mobile (≤ 900px) : piste verticale à gauche ; `fx.js` remplit le trait en `scaleY` sur mobile.
+- Textes : seule la phrase de l'étape 03 change (les noms passent dans la branche) ; clés i18n mises à jour et ajoutées.
+- Vérifié : build + check OK, rendu desktop et 375px dans l'aperçu, pas de débordement horizontal.
+- Suite : PR vers main, puis fusion et mise en ligne sur accord.
