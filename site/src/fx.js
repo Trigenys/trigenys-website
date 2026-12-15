@@ -29,7 +29,7 @@ function v7fx(root){
   [].slice.call(root.querySelectorAll('.bits span:not(.ly)')).forEach(function(el,i){
     lys.push({el:el,s:.35+(i%3)*.2,dir:i%2?1:-1,inRail:!!(rail&&rail.contains(el)),pnl:el.closest('.pnl')});
   });
-  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{root:sc,threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);var vd=x.target.querySelector('video');if(vd)vd.play().catch(function(){})}})},{root:sc,threshold:.18,rootMargin:'0px 0px -6% 0px'});
   [].slice.call(root.querySelectorAll('.rv,.rvx,.tl:not(.ly)')).forEach(function(el){io.observe(el)});
   var v=V(),mobile=false,maxX=0,ticking=false;
   function measure(){

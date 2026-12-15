@@ -640,6 +640,15 @@
 - Vérifié : build + check OK, aperçu desktop et mobile 375 sans débordement, état sans animation complet.
 - Prochaine étape : accord de l'utilisateur pour fusionner puis publier (PR main → production).
 
+## 2026-12-15 18:41 — Accueil : film de marque à la place de la carte SVG (« Notre conviction »)
+- Branche `feat/conviction-video` (depuis main). Source : film de 15 s fourni par l'utilisateur (Téléchargements), réencodé en H.264 1280 px sans son (1,7 Mo) avec une image d'attente WebP (31 Ko) dans `site/src/assets/video/`.
+- Le cadre `.who .pic` passe au format 16:9. La vidéo est en `preload="none"` et se lance via l'IntersectionObserver de fx.js ; sans JS ou en mouvement réduit, seule l'image fixe s'affiche. Le SVG de la carte et son CSS sont supprimés.
+- PR 25 (correctif contraste et TBT) en attente de visual-qa ; la PR 24 de mise en ligne attend ce correctif.
+
+## 2026-12-15 18:48 — Vidéo pleine largeur, retrait « Vérifiez-nous », TBT mobile
+- PR 26 (feat/conviction-video) : vidéo de la conviction en pleine largeur sous le texte ; section « Vérifiez-nous » (3 cartes) retirée à la demande (valeur jugée nulle), 11 chaînes i18n orphelines retirées. Non fusionnée : attend l'accord explicite.
+- PR 25 : visual-qa échouait encore sur TBT mobile (~305 ms > 200). Cause : `.js` posée avant `.m` dans fx.js, des getComputedStyle forçaient un calcul de style desktop puis des transitions (flous) sur mobile. Correctif 5c193d6 : `.m` posée avec `.js`. Local : TBT 34–146 ms (avant 53–451). CI à confirmer.
+- Prochaine étape : PR 25 verte → fusion (accord « fusionne et publie »), PR 24 verte → fusion → vérifier www.trigenys.com.
 ## 2026-12-15 18:36 — Fusion des PR 22 et 23, correctif visual-qa avant la mise en ligne
 - Les PR 22 et 23 sont fusionnées dans main. La PR 24 (main → production) est bloquée par visual-qa : contraste des étapes de la feuille de route et TBT mobile.
 - Correctif sur la branche `fix/feuille-de-route-a11y-tbt` : les étapes non atteintes passent en `visibility:hidden`, et la mesure du tracé est paresseuse (desktop uniquement). Leçon ajoutée dans `docs/engineering/lessons-learned.md`.
