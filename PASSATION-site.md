@@ -580,3 +580,40 @@
 - Pas en ligne : la mise en ligne passe par une PR main → production, qui demande un accord explicite.
 - Reste ouvert : TBT mobile proche de la limite, flake `NO_NAVSTART`, GED237 et Zamari, niveau 2 de protection de
   main, Search Console, LinkedIn, issues P2 #4 à #8.
+
+## 2026-11-16 16:30 — Yaro FleetOS en ligne
+- PR #18 (leçon .scr) fusionnée (`73e91d3`) ; PR #19 main → production fusionnée (`ba891f8`), sur l'accord
+  « Oui, mets en ligne ».
+- Incident mineur : aucun run `pull_request` ne s'était déclenché pour la PR #19, qui restait BLOCKED avec seulement
+  les checks « skipping » du push documentaire. Résolu en la fermant puis en la rouvrant (`gh pr close` /
+  `gh pr reopen`) : site-build et visual-qa sont passés au vert. À consigner en leçon si cela se reproduit.
+- Vérifié en ligne : /produits/yaro-fleetos/ répond 200, accueil (8 mentions), sitemap, /en/ ;
+  `check:http --base https://www.trigenys.com` OK.
+- Entrée non commitée : à joindre au prochain changement de documentation.
+
+## 2026-12-15 17:38 — Données manquantes et revue conversion
+- État : main = production (Yaro FleetOS en ligne). Aucune PR ouverte. Cette entrée et la précédente ne sont pas commitées.
+- Données attendues de l'utilisateur : les 5 champs légaux (site.json legal.fields), le choix des images Yaro (démo fictive
+  ou recadrages, sans T.A.Y), l'URL LinkedIn (sameAs), les adresses et horaires Google Business, le code Search Console,
+  GED237 et Zamari.
+- En cours : revue de conversion de l'accueil avec la grille de Littlpinguin/atelier-web (plugin MIT non installé, grille lue sur GitHub).
+- Alertes de contraste du hook impeccable (339) : antérieures, CI axe et Lighthouse au vert, non triées.
+
+## 2026-12-15 17:44 — Accueil : trois contradictions corrigées
+- Branche fix/accueil-coherence, issue de la revue de conversion :
+  - tarifs « sur demande », sélecteur FCFA/EUR retiré ;
+  - capture de Précis passée de « en production » à « bêta, pilotes en cours » ;
+  - hébergeur renvoyé aux mentions légales.
+- Mêmes corrections dans i18n.json. Build et check OK. La PR vers main suit ; la mise en ligne (main → production)
+  attend l'accord de l'utilisateur.
+- Encore à traiter, avec les données de l'utilisateur : la carte « Témoignages » sans témoignage, le sous-titre du héros,
+  un chiffre d'usage.
+
+## 2026-12-15 17:46 — Précis est en production (correction)
+- L'utilisateur confirme : **Précis Translator est en production**. La PR 20 l'avait passé en « bêta » à tort, en
+  se fiant aux autres mentions du site. Toutes les mentions bêta de Précis passent à « En production » : accueil,
+  page produit, site.json, i18n. La FAQ tarif ne parle plus de bêta.
+- Règle : un stade produit se confirme auprès de l'utilisateur, jamais par déduction depuis le site.
+- CI : visual-qa échouait (Playwright ne supporte pas le runner ubuntu 26.04). Épinglage de appfactory-project-automation
+  passé de 8847e48 à 52e1862 (#157 : runner ubuntu-24.04) ; les seuls changements pour nos workflows portent sur le runner.
+- Suite : CI verte → fusion de la PR 20 → PR main → production → vérification en ligne (accord donné par l'utilisateur).
