@@ -617,3 +617,11 @@
 - CI : visual-qa échouait (Playwright ne supporte pas le runner ubuntu 26.04). Épinglage de appfactory-project-automation
   passé de 8847e48 à 52e1862 (#157 : runner ubuntu-24.04) ; les seuls changements pour nos workflows portent sur le runner.
 - Suite : CI verte → fusion de la PR 20 → PR main → production → vérification en ligne (accord donné par l'utilisateur).
+
+## 2026-12-15 18:22 — Accueil : section « Notre conviction » avec carte du Cameroun animée
+
+- Branche `feat/accueil-conviction-carte` (depuis main acc9303), PR ouverte vers main ; indépendante de la PR 22 (feuille de route), toujours en attente d'accord de fusion.
+- `.who` : surtitre « Notre conviction », titre et deux paragraphes fournis par l'utilisateur (FR + EN dans `i18n.json`). Grille 55 % visuel / 45 % texte ; mobile : texte puis visuel (max 440 px).
+- Visuel : SVG inline (contour réel simplifié depuis georgique/world-geojson, 187 points, ~4,5 Ko), relief en copies réduites du contour découpées, Douala et Yaoundé, traits vers 3 blocs logiciels abstraits. Séquence CSS lente déclenchée par `.in` (IntersectionObserver existant de fx.js) ; sans JS ou en mouvement réduit : image fixe complète.
+- Vérifié : build + check OK, aperçu desktop et mobile 375 sans débordement, état sans animation complet.
+- Prochaine étape : accord de l'utilisateur pour fusionner puis publier (PR main → production).
