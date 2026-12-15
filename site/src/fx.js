@@ -41,6 +41,9 @@ function v7fx(root){
   if(rmP){
     rmBand=rmP.closest('.band');rmDot=rmBand.querySelector('.dot');rmS=[].slice.call(rmBand.querySelectorAll('.sn'));
     rmLi=['.rm1','.rm2','.rm3,.hub','.rm4,.loop'].map(function(c){return root.querySelectorAll(c.replace(/\./g,'.steps>.'))});
+  }
+  /* Mesure paresseuse : sur mobile la feuille de route est statique, inutile de payer ces calculs au chargement. */
+  function rmInit(){
     rmL=rmP.getTotalLength();rmP.style.strokeDasharray=rmL;
     rmS.forEach(function(g){var cx=+g.querySelector('circle').getAttribute('cx'),lo=0,hi=rmL;for(var k=0;k<30;k++){var m=(lo+hi)/2;if(rmP.getPointAtLength(m).x<cx)lo=m;else hi=m}rmAt.push(lo)});
   }
@@ -76,6 +79,7 @@ function v7fx(root){
       L.el.style.transform=t;
     }
     if(rmP&&!mobile){
+      if(!rmL)rmInit();
       var rb=rmP.closest('.steps').getBoundingClientRect(),d=clamp((v.top+vh*.7-rb.top)/(rb.height*.9))*rmL,pt=rmP.getPointAtLength(d);
       rmP.style.strokeDashoffset=(rmL-d).toFixed(1);rmDot.setAttribute('cx',pt.x.toFixed(1));rmDot.setAttribute('cy',pt.y.toFixed(1));
       for(var k=0;k<4;k++){var on=d>=rmAt[k]-2;rmS[k].classList.toggle('on',on);[].forEach.call(rmLi[k],function(e){e.classList.toggle('on',on)})}
