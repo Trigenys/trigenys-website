@@ -3,7 +3,8 @@
 function v7fx(root){
   if(!root||root.dataset.fx) return; root.dataset.fx='1';
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  root.classList.add('js');
+  /* .m posé avec .js : sinon le premier calcul de style (forcé plus bas) applique l'état desktop puis lance ses transitions sur mobile. */
+  root.classList.toggle('m',root.clientWidth<=900);root.classList.add('js');
   var clamp=function(x){return x<0?0:x>1?1:x};
   var sc=null,e=root.parentElement;
   while(e&&e!==document.body){var o=getComputedStyle(e).overflowY;if(/(auto|scroll)/.test(o)&&e.scrollHeight>e.clientHeight+1){sc=e;break}e=e.parentElement}
