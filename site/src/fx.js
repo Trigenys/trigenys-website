@@ -3,7 +3,8 @@
 function v7fx(root){
   if(!root||root.dataset.fx) return; root.dataset.fx='1';
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  root.classList.add('js');
+  /* .m posé avec .js : sinon le premier calcul de style (forcé plus bas) applique l'état desktop puis lance ses transitions sur mobile. */
+  root.classList.toggle('m',matchMedia('(max-width:900px)').matches);root.classList.add('js');
   var clamp=function(x){return x<0?0:x>1?1:x};
   var sc=null,e=root.parentElement;
   while(e&&e!==document.body){var o=getComputedStyle(e).overflowY;if(/(auto|scroll)/.test(o)&&e.scrollHeight>e.clientHeight+1){sc=e;break}e=e.parentElement}
@@ -28,13 +29,24 @@ function v7fx(root){
   [].slice.call(root.querySelectorAll('.bits span:not(.ly)')).forEach(function(el,i){
     lys.push({el:el,s:.35+(i%3)*.2,dir:i%2?1:-1,inRail:!!(rail&&rail.contains(el)),pnl:el.closest('.pnl')});
   });
-  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{root:sc,threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);var vd=x.target.querySelector('video');if(vd)vd.play().catch(function(){})}})},{root:sc,threshold:.18,rootMargin:'0px 0px -6% 0px'});
   [].slice.call(root.querySelectorAll('.rv,.rvx,.tl:not(.ly)')).forEach(function(el){io.observe(el)});
-  var v=V(),mobile=false,maxX=0,ticking=false;
+  var v={top:0,left:0,w:0,h:0},mobile=false,maxX=0,ticking=false;
   function measure(){
     v=V(); root.style.setProperty('--vh',v.h+'px');
     mobile=root.clientWidth<=900; root.classList.toggle('m',mobile);
     if(track){track.style.transform='';maxX=mobile?0:Math.max(0,track.scrollWidth-v.w)}
+  }
+  /* Feuille de route : le trait se dessine au défilement, un point le parcourt, chaque jalon s'allume. */
+  var rmP=q('.band .rd'),rmL=0,rmAt=[],rmDot,rmS,rmLi,rmBand;
+  if(rmP){
+    rmBand=rmP.closest('.band');rmDot=rmBand.querySelector('.dot');rmS=[].slice.call(rmBand.querySelectorAll('.sn'));
+    rmLi=['.rm1','.rm2','.rm3,.hub','.rm4,.loop'].map(function(c){return root.querySelectorAll(c.replace(/\./g,'.steps>.'))});
+  }
+  /* Mesure paresseuse : sur mobile la feuille de route est statique, inutile de payer ces calculs au chargement. */
+  function rmInit(){
+    rmL=rmP.getTotalLength();rmP.style.strokeDasharray=rmL;
+    rmS.forEach(function(g){var cx=+g.querySelector('circle').getAttribute('cx'),lo=0,hi=rmL;for(var k=0;k<30;k++){var m=(lo+hi)/2;if(rmP.getPointAtLength(m).x<cx)lo=m;else hi=m}rmAt.push(lo)});
   }
   function frame(){
     ticking=false; var vh=v.h,vw=v.w;
@@ -67,9 +79,16 @@ function v7fx(root){
       }
       L.el.style.transform=t;
     }
+    if(rmP&&!mobile){
+      if(!rmL)rmInit();
+      var rb=rmP.closest('.steps').getBoundingClientRect(),d=clamp((v.top+vh*.7-rb.top)/(rb.height*.9))*rmL,pt=rmP.getPointAtLength(d);
+      rmP.style.strokeDashoffset=(rmL-d).toFixed(1);rmDot.setAttribute('cx',pt.x.toFixed(1));rmDot.setAttribute('cy',pt.y.toFixed(1));
+      for(var k=0;k<4;k++){var on=d>=rmAt[k]-2;rmS[k].classList.toggle('on',on);[].forEach.call(rmLi[k],function(e){e.classList.toggle('on',on)})}
+      rmBand.classList.toggle('h3',d>=rmAt[2]-2);rmBand.classList.toggle('h4',d>=rmAt[3]-2);
+    }
     for(var j=0;j<lns.length;j++){
       var b=lns[j].parentElement.getBoundingClientRect();
-      lns[j].style.transform='scaleX('+clamp((v.top+vh-b.top)/(vh*.6)).toFixed(4)+')';
+      lns[j].style.transform=(mobile?'scaleY(':'scaleX(')+clamp((v.top+vh-b.top)/(vh*.6)).toFixed(4)+')';
     }
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
@@ -77,6 +96,6 @@ function v7fx(root){
   addEventListener('resize',function(){measure();onScroll()});
   if(window.ResizeObserver){new ResizeObserver(function(){measure();onScroll()}).observe(sc||document.documentElement)}
   [].slice.call(root.querySelectorAll('img')).forEach(function(im){if(!im.complete)im.addEventListener('load',function(){measure();onScroll()})});
-  measure();frame();setTimeout(function(){measure();frame()},300);
+  requestAnimationFrame(function(){measure();frame()});setTimeout(function(){measure();frame()},300);
 }
 function v7init(){[].slice.call(document.querySelectorAll('.t')).forEach(function(r){v7car(r);v7fx(r)})}
